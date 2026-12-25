@@ -237,7 +237,7 @@ Key points from `cypress.config.ts`:
 
 A workflow is included under `.github/workflows/main.yml` called **“E2E Regression”**. It supports **manual dispatch** with inputs:
 
-- **browser**: `electron` | `chrome` | `firefox`
+- **browser**: `chrome` | `firefox`
 - **environment**: `qa` | `staging` | `prod`
 - **grep**: (optional) pass tags like `@auth @checkout`
 
@@ -267,7 +267,7 @@ Artifacts uploaded after each run include reports, screenshots, and videos.
 **Smoke only:**
 
 ```bash
-npx cypress run --expose grepTags=@healthCheck --browser electron
+npx cypress run --expose grepTags=@healthCheck --browser chrome
 ```
 
 **Auth & Checkout in Chrome against staging:**
