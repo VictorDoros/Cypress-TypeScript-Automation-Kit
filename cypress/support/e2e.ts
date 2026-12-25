@@ -17,6 +17,6 @@
 import './commands'
 import 'cypress-plugin-steps'
 import 'cypress-mochawesome-reporter/register'
-const registerCypressGrep = require('@cypress/grep')
+import { register as registerCypressGrep } from '@cypress/grep'
 
 registerCypressGrep()

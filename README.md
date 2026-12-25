@@ -108,10 +108,10 @@ npx cypress run --spec "cypress/e2e/auth/login.cy.ts"
 > Note: All three environments currently point to the same link.  
 > This setup is intentional to illustrate how to structure environment configuration, so it can easily be extended with unique URLs when needed.
 
-Pass the target environment using `--env env=<qa|staging|prod>`:
+Pass the target environment using `--expose env=<qa|staging|prod>`:
 
 ```bash
-npx cypress run --env env=staging
+npx cypress run --expose env=staging
 ```
 
 > The `Home.visit(env)` leverages the `env.getEnvironment()` method to resolve the correct base URL.
@@ -131,10 +131,10 @@ Filter by tags at runtime:
 
 ```bash
 # Run only @auth tests
-npx cypress run --env grepTags=@auth
+npx cypress run --expose grepTags=@auth
 
 # Run @auth and @checkout
-npx cypress run --env grepTags="@auth @checkout"
+npx cypress run --expose grepTags="@auth @checkout"
 ```
 
 > `cypress/support/e2e.ts` registers `@cypress/grep` so tag filters work in both `open` and `run` modes.
@@ -245,7 +245,7 @@ Example manual run (conceptually equivalent to):
 
 ```bash
 npm ci
-npm run headlessMode -- --browser chrome --env env=staging,grepTags="@auth"
+npm run headlessMode -- --browser chrome --expose env=staging,grepTags="@auth"
 ```
 
 Artifacts uploaded after each run include reports, screenshots, and videos.
@@ -267,13 +267,13 @@ Artifacts uploaded after each run include reports, screenshots, and videos.
 **Smoke only:**
 
 ```bash
-npx cypress run --env grepTags=@healthCheck --browser electron
+npx cypress run --expose grepTags=@healthCheck --browser electron
 ```
 
 **Auth & Checkout in Chrome against staging:**
 
 ```bash
-npx cypress run --browser chrome --env env=staging,grepTags="@auth @checkout"
+npx cypress run --browser chrome --expose env=staging,grepTags="@auth @checkout"
 ```
 
 **Debug a single test interactively:**
@@ -287,7 +287,7 @@ npx cypress open
 
 ## 🛡️ Troubleshooting
 
-- **No tests run with grep**: ensure tags are present in `describe/it` options and you passed `--env grepTags=...`.
-- **Base URL wrong**: verify `--env env=<qa|staging|prod>` and mappings in `fixtures/environment.ts`.
+- **No tests run with grep**: ensure tags are present in `describe/it` options and you passed `--expose grepTags=...`.
+- **Base URL wrong**: verify `--expose env=<qa|staging|prod>` and mappings in `fixtures/environment.ts`.
 - **Types not found**: check `cypress/tsconfig.json` includes `"types": ["cypress", "node", "cypress-plugin-steps", "@cypress/grep"]`.
 - **Reports missing**: confirm the reporter is set in `cypress.config.ts` and that `import 'cypress-mochawesome-reporter/register'` exists in `support/e2e.ts`.

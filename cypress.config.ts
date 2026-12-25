@@ -17,7 +17,7 @@ export default defineConfig({
   },
 
   e2e: {
-    env: {
+    expose: {
       env: 'prod', // default environment (can be overridden via CLI, e.g. env=staging)
       grepFilterSpecs: true, // run only matching tests
       grepOmitFiltered: true, // omit non-matching tests from run
@@ -28,7 +28,8 @@ export default defineConfig({
       require('cypress-mochawesome-reporter/plugin')(on)
 
       // Enable cy-grep plugin for test filtering
-      require('@cypress/grep/src/plugin')(config)
+      const { plugin: cypressGrepPlugin } = require('@cypress/grep/plugin')
+      cypressGrepPlugin(config)
       return config
     },
 
